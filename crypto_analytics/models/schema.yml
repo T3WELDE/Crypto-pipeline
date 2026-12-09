@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: stg_crypto_prices
+    description: "Cleaned crypto prices, one row per coin per fetch"
+    columns:
+      - name: coin_id
+        description: "Coin name, lowercased: bitcoin, ethereum or solana"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['bitcoin', 'ethereum', 'solana']
+      - name: current_price
+        description: "Current price in USD"
+        tests:
+          - not_null
+      - name: high_24h
+        description: "Highest price in the last 24h"
+        tests:
+          - not_null
+      - name: low_24h
+        description: "Lowest price in the last 24h"
+        tests:
+          - not_null
+      - name: total_volume
+        description: "24h trading volume"
+        tests:
+          - not_null
+
+  - name: crypto_daily_summary
+    description: "One row per coin per day, average price across the day's fetches"
+    columns:
+      - name: coin_id
+        tests:
+          - not_null
+      - name: price_date
+        tests:
+          - not_null
