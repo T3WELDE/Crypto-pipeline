@@ -1,7 +1,11 @@
 version: 2
 
 sources:
-  - name: raw
-    schema: public
+  - name: raw                          # the source group name, used as source('raw', ...)
+    schema: public                     # the Postgres schema the raw table lives in
     tables:
-      - name: raw_crypto_prices
+      - name: raw_crypto_prices        # the raw table load.py writes to
+        loaded_at_field: fetched_at    # timestamp column dbt reads to see how fresh the data is
+        freshness:                     # the staleness rules for this table
+          warn_after: {count: 26, period: hour}   # warn if newest row is older than this
+          error_after: {count: 50, period: hour}  # fail if newest row is older than this

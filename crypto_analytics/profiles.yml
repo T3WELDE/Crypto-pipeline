@@ -1,0 +1,12 @@
+crypto_analytics:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('DB_HOST', 'localhost') }}"
+      port: 5433
+      user: postgres
+      password: "{{ env_var('DB_PASSWORD') }}"
+      dbname: postgres
+      schema: public
+      threads: 1

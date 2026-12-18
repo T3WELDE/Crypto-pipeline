@@ -7,7 +7,7 @@ load_dotenv()
 
 import requests
 
-conn = psycopg2.connect(host="localhost", port=5433, dbname="postgres", user="postgres", password=os.getenv("DB_PASSWORD"))
+conn = psycopg2.connect(host=os.getenv("DB_HOST", "localhost"), port=5433, dbname="postgres", user="postgres", password=os.getenv("DB_PASSWORD"))
 
 
 
