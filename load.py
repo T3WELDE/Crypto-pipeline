@@ -38,9 +38,5 @@ for coin in data:
 
 conn.commit()
 
-cur.execute("SELECT * FROM raw_crypto_prices;")
-rows = cur.fetchall()
-for row in rows:
-    print(row)
+print(f"Inserted {len(data)} rows into raw_crypto_prices")
 conn.close()
-
